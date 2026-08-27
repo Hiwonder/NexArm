@@ -6,48 +6,39 @@ English | [中文](README_cn.md)
 
 ### About NexArm
 
-NexArm is a ROS 2 robotic arm development platform built for visual manipulation, structured task execution, and intelligent robot applications. This repository combines low-level arm and servo interfaces with calibration, depth-camera perception, object tracking, sorting, stacking, simulation, and large-model examples.
+NexArm is an intelligent robotic arm product based on ROS 2, created for vision-guided manipulation and robotics development. It combines arm motion, gripper control, camera perception, spatial positioning, and task execution in one hands-on learning and development system.
 
-The focus is not only moving a gripper between coordinates. We provide the software foundation for repeatable manipulation: detect an object, estimate its position, plan a calibrated grasp, place it according to a scene policy, and expose the workflow through reusable ROS 2 nodes and launch files.
+From the first servo movement to a completed pick-and-place task, NexArm helps users build practical robotics skills step by step. Our software includes arm control, calibration, visual recognition, RGB-D positioning, sorting, stacking, transport, voice interaction, and AI application examples.
 
-### A Clear Path from Arm Control to Task Automation
+Whether you are a student, maker, educator, or robotics developer, NexArm provides a complete path for building real-world visual manipulation projects.
 
-**Coordinate-based control**: The SDK and application packages provide Cartesian arm commands, forward/inverse-kinematics examples, servo connectivity checks, gripper actions, and teach-position workflows.
+### The Core: Vision-Guided Robotic Manipulation
 
-**Vision-guided manipulation**: RGB-D and USB camera launch files work with OpenCV, MediaPipe, AprilTag, YOLO, shape recognition, color tracking, object tracking, and depth-based positioning.
+NexArm connects what the camera sees with what the robotic arm does.
 
-**Scene-driven execution**: `src/app/config/plays` describes reusable scenes such as idle, calibration, color-tag sorting, waste classification, and slide-rail sorting. The scene registry selects the corresponding launch and placement policies.
+**Precise Arm Control**: ROS 2 nodes and services support control of the robotic arm, gripper, LEDs, and buzzer. Ready-to-run examples cover servo operation, pose teaching, forward kinematics, inverse kinematics, coordinate transformation, and trajectory planning.
 
-**Advanced experiments**: The repository includes dual-arm and conveyor-belt examples, transport workflows, voice control, OpenClaw task controllers, and large-model integrations.
+**Camera-to-Arm Calibration**: Camera calibration and pose-calibration tools establish a shared workspace coordinate system. Image and depth information can then be used to guide the arm toward a target position.
+
+**Task-Oriented Workflows**: NexArm supports complete visual manipulation workflows such as recognition, positioning, grasping, sorting, stacking, and transfer. Users can develop and extend their own task logic with reusable ROS 2 packages and launch files.
+
+### The Software Stack: From Perception to Intelligent Tasks
+
+NexArm includes a full software ecosystem for robotic arm development and computer-vision applications.
+
+**Visual Recognition Tools**: OpenCV, MediaPipe, AprilTag, YOLO, and OpenVINO examples support color, shape, tag, face, hand, and general-object recognition.
+
+**RGB-D Spatial Perception**: Depth images, point clouds, distance measurements, and 3D positioning provide the spatial information required for visual grasping and placement tasks.
+
+**AI Interaction and Scene Extensions**: WonderEcho Pro voice interaction, OpenClaw task controllers, multimodal AI, function calling, mobile manipulation, conveyor workflows, and slide-rail warehouse applications extend NexArm into richer robotics projects.
 
 ### What You Can Build
 
-- Bus-servo, LED, buzzer, forward-kinematics, and inverse-kinematics control
-- Arm calibration, teach positions, gripper control, and servo connection diagnostics
-- Color detection, color tracking, color sorting, object tracking, and object placement
-- AprilTag tracking, MediaPipe hand/face/pose applications, and gesture-driven control
-- YOLO object detection, waste classification, mask classification, and shape recognition
-- RGB-D depth processing, point clouds, distance measurement, and depth-assisted grasping
-- Tag stacking, scene sorting, slide-rail sorting, conveyor-belt workflows, and dual-arm tasks
-- Voice control, text-to-speech, OpenClaw controllers, and large-model applications
+**Arm Fundamentals** — Servo control, gripper control, LED and buzzer control, pose teaching, forward kinematics, inverse kinematics, coordinate transformation, and trajectory planning.
 
-## Architecture and Capabilities
+**Vision Applications** — Color recognition and sorting, object tracking, AprilTag recognition, face and hand tracking, shape recognition, YOLO detection, OpenVINO classification, RGB-D positioning, and depth-assisted grasping.
 
-### Hardware and Control Layer
-
-- ROS 2 packages for the robot controller, servo controller, peripherals, SDK, and custom messages
-- Cartesian arm command interfaces, servo state control, buzzer and LED examples
-- Configurable profiles for `NexArm`, `NexArm_Mecanum`, and `NexArm_Track`
-- Depth and USB camera profiles with configurable topics and calibration parameters
-- URDF/Xacro robot description, meshes, RViz launch files, and Gazebo-oriented transmission files
-
-### Perception and Scene Layer
-
-- OpenCV pipelines for color spaces, thresholds, coordinates, calibration, tracking, and sorting
-- RGB-D tools for depth images, point clouds, object distance, and 3D target positioning
-- YOLO/OpenVINO detection and classification nodes and models
-- Reusable grasp, placement, calibrated-pose, and scene-play modules
-- OpenClaw controllers for sorting, placement, voice interaction, and object transport
+**Integrated Robotics Tasks** — Visual sorting, tag stacking, waste sorting, cargo transfer, slide-rail sorting, conveyor workflows, mobile manipulation, voice-controlled tasks, and OpenClaw task control.
 
 ## Official Resources
 
@@ -60,14 +51,17 @@ The focus is not only moving a gripper between coordinates. We provide the softw
 
 ## Getting Started
 
-### Prerequisites
+### Hardware Requirements
 
-- NexArm robot, controller, gripper, and hardware required by the selected example
-- Ubuntu with ROS 2 installed and sourced
-- A configured ROS 2 workspace, typically `~/ros2_ws`
-- Optional dependencies for OpenCV, MediaPipe, YOLO/OpenVINO, voice, or large-model applications
+- NexArm robotic arm and controller
+- Gripper, camera, and task accessories supplied with the selected product configuration
+- Stable work surface and the supplied clamp or mounting hardware
 
-### Build the Workspace
+### Software Setup
+
+1. Follow the [official documentation](https://docs.hiwonder.com/projects/NexArm/en/latest/) to complete product assembly, network configuration, camera installation, and calibration
+2. Open the ROS 2 workspace on the NexArm controller
+3. Build and source the workspace
 
 ```bash
 cd ~/ros2_ws
@@ -75,68 +69,54 @@ colcon build --symlink-install
 source install/setup.bash
 ```
 
-Set the NexArm profile before launching:
-
-```bash
-export need_compile=True
-export MACHINE_TYPE=NexArm
-export CAMERA_TYPE=aurora
-export CHASSIS_TYPE=None
-export ASR_LANGUAGE=English
-```
-
-The repository also includes `.typerc`, which records the current runtime profile used by the software tools.
-
-### Start the Robot Stack
-
-```bash
-ros2 launch bringup bringup.launch.py
-```
-
-For focused development:
+4. Use the runtime configuration supplied for the connected camera, accessories, language, and application scene
+5. Launch the arm driver and an inverse-kinematics example
 
 ```bash
 ros2 launch sdk nexarm.launch.py
-ros2 launch app object_tracking.launch.py
-ros2 launch app object_sorting.launch.py
-ros2 launch app waste_classification.launch.py
+ros2 launch example ik.launch.py
+```
+
+After camera calibration, start a visual color-sorting task:
+
+```bash
 ros2 launch example color_sorting_node.launch.py
 ```
 
-For visual simulation and model inspection:
+For model visualization without driving the physical arm:
 
 ```bash
 ros2 launch nexarm_description display.launch.py
 ros2 launch nexarm_description rviz.launch.py
 ```
 
-Launch arguments and scene behavior are defined under `src/*/launch`, `src/app/config`, and `src/simulations/nexarm_description`. Hardware-dependent tasks require matching camera, controller, calibration, and scene configuration.
+Refer to the [official documentation](https://docs.hiwonder.com/projects/NexArm/en/latest/) for detailed setup instructions and application tutorials.
 
 ## Repository Structure
 
-```text
+```
 NexArm/
 ├── src/
-│   ├── driver/                  # Robot controller, servo controller, and SDK
-│   ├── peripherals/             # Depth/USB cameras and peripherals
-│   ├── app/                     # Calibration, tracking, sorting, and scene applications
-│   ├── example/                 # Arm, OpenCV, RGB-D, MediaPipe, voice, and YOLO
-│   ├── openclaw_controller/     # OpenClaw task and interaction controllers
-│   ├── large_models_examples/   # Large-model and function-calling applications
-│   ├── yolov8_detect/           # YOLO/OpenVINO detection nodes and models
-│   ├── simulations/             # NexArm URDF/Xacro, meshes, and RViz assets
-│   ├── bringup/                 # Startup and scene orchestration
-│   └── interfaces/              # Shared ROS 2 interfaces and message mappings
-├── software/                    # Calibration, lab, servo, picture, and test tools
-├── wifi_manager/                # Wi-Fi setup and device discovery utilities
-└── .typerc                      # Runtime machine, camera, chassis, and language profile
+│   ├── driver/                  # Controller, servo control, and robotic arm SDK
+│   ├── interfaces/              # Shared ROS 2 messages and mappings
+│   ├── peripherals/             # Camera drivers and peripheral input
+│   ├── app/                     # Calibration, positioning, tracking, and task applications
+│   ├── example/                 # Arm, vision, voice, AI, and scene examples
+│   ├── openclaw_controller/     # OpenClaw task-control examples
+│   ├── large_models_examples/   # Multimodal AI and function-calling examples
+│   ├── yolov8_detect/           # YOLO and OpenVINO detection nodes
+│   ├── simulations/             # Robot model and RViz resources
+│   └── bringup/                 # Launch and application orchestration
+├── software/                    # Calibration, image collection, annotation, and desktop tools
+├── wifi_manager/                # Wi-Fi configuration and device discovery
+└── .typerc                      # Runtime configuration
 ```
 
 ## Community & Support
 
 - **GitHub Issues**: Report bugs and request features
 - **Email Support**: support@hiwonder.com
-- **Documentation**: Follow the official guides for assembly, calibration, and application setup
+- **Documentation**: Comprehensive guides and tutorials
 
 ## License
 
