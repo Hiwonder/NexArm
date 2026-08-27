@@ -1,0 +1,22 @@
+build/
+install/
+log/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local credentials and runtime overrides
+.env
+.env.*
+!.env.example
+
+# Local runtime output
+*.log
+*.tmp
